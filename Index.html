@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>農藝分場課程管理系統</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<script>
+/* ★ 只需要改下面這一行：把引號中的文字換成您的 Apps Script 網址（結尾是 /exec）★ */
+var APP_URL = "https://script.google.com/macros/s/AKfycbzBboXZZnCf4NMguOaLMu2vNBvsPhd9JTdyPmsuCZnCwloDTbFiwgFdmprpccEBXCI2_Q/exec";
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f6f5f0; }
+  #app { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  #msg { position: fixed; top: 38%; left: 0; right: 0; padding: 0 24px; text-align: center;
+         font: 17px/1.8 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; color: #2e5129; }
+</style>
+</head>
+<body>
+<div id="msg" role="status">系統載入中，請稍候…</div>
+<noscript>請開啟瀏覽器的 JavaScript 功能後再使用本系統。</noscript>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  var url = APP_URL.trim().split(/[?#]/)[0];
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) {
+    msg.textContent = '尚未設定網址：請編輯 index.html，把 APP_URL 換成您的 Apps Script 網址（結尾是 /exec）。';
+    return;
+  }
+  // 外框網址加上 ?page=admin 就會開啟管理員後台
+  var admin = new URLSearchParams(location.search).get('page') === 'admin';
+  var f = document.createElement('iframe');
+  f.id = 'app';
+  f.title = document.title;
+  f.onload = function () { msg.style.display = 'none'; };
+  f.src = url + (admin ? '?page=admin' : '');
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
